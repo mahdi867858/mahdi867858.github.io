@@ -4,6 +4,7 @@ import Image from "next/image";
 import styles from "./style.module.scss";
 import { opacity } from "../../anim";
 import { cn } from "@/lib/utils";
+import { assetPath } from "@/lib/asset-path";
 
 interface IndexProps {
   src: string;
@@ -19,7 +20,7 @@ const Index: React.FC<IndexProps> = ({ src, isActive }) => {
       className={styles.imageContainer}
     >
       <Image
-        src={src}
+        src={assetPath(src)}
         width={400}
         height={400}
         className="my-32 w-full h-auto object-cover"

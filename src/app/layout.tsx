@@ -10,15 +10,12 @@ import { Providers } from "@/components/providers";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { UMAMI_SRC } from "@/lib/umami";
 
-/* Body/base font — Space Grotesk, bound to --font-sans (applied as `font-sans`
- * on <html>). Everything that isn't a heading inherits this. */
 const spaceGroteskSans = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
 });
 
-/* Heading font — Unbounded, bound to --font-display and applied to h1–h6. */
 const unbounded = Unbounded({
   subsets: ["latin"],
   variable: "--font-display",
@@ -26,7 +23,6 @@ const unbounded = Unbounded({
 });
 
 export const metadata: Metadata = {
-  // pins every relative/OG url to the .dev origin so nothing canonicalises back to .site
   metadataBase: new URL(config.site),
   alternates: { canonical: "./" },
   title: config.title,
@@ -40,9 +36,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: config.ogImg,
-        width: 800,
-        height: 600,
-        alt: "Portfolio preview",
+        width: 478,
+        height: 345,
+        alt: `Portrait of ${config.author}`,
       },
     ],
     type: "website",
@@ -59,19 +55,24 @@ export const metadata: Metadata = {
   },
 };
 
-// sameAs = profiles linked in hero/footer
+const sameAs = [
+  config.social.github,
+  config.social.linkedin,
+  config.social.facebook,
+  config.social.instagram,
+].filter(Boolean);
+
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: config.author,
   url: config.site,
   description: config.tagline,
-  sameAs: [
-    config.social.github,
-    config.social.linkedin,
-    config.social.twitter,
-    config.social.instagram,
-  ],
+  affiliation: {
+    "@type": "CollegeOrUniversity",
+    name: config.university,
+  },
+  sameAs,
 };
 
 export default function RootLayout({
@@ -90,12 +91,11 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="me" href={config.portfoliosHere} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        {process.env.UMAMI_SITE_ID && (
+        {process.env.UMAMI_SITE_ID && UMAMI_SRC && (
           <Script
             defer
             src={UMAMI_SRC}
@@ -105,7 +105,7 @@ export default function RootLayout({
       </head>
       <body>
         <Providers>
-          <SiteFrame githubStars={<GitHubStars className="mr-4" />}>
+          <SiteFrame githubStars={<GitHubStars className="mr-1" />}>
             {children}
           </SiteFrame>
         </Providers>

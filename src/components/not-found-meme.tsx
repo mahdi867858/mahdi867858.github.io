@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Pause, Play } from "lucide-react";
 import { usePerfProfile } from "@/hooks/use-perf-profile";
+import { assetPath } from "@/lib/asset-path";
 
 const memes = [
   {
@@ -46,7 +47,7 @@ export default function NotFoundMeme() {
       <div className="relative aspect-[2/1] w-full bg-black" aria-busy={!meme}>
         {meme && (
           <Image
-            src={`/assets/404/${meme.name}${playing ? "" : "-still"}.gif`}
+            src={assetPath(`/assets/404/${meme.name}${playing ? "" : "-still"}.gif`)}
             alt={meme.alt}
             fill
             unoptimized

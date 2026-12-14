@@ -2,45 +2,45 @@ import { Link } from "@/types";
 
 const links: Link[] = [
   {
-    title: 'Home',
-    href: '/',
-    thumbnail: '/assets/nav-link-previews/landing.png'
+    title: "Home",
+    href: "/",
+    thumbnail: "/assets/nav-link-previews/home.svg",
   },
   {
-    title: 'About',
-    href: '/#about',
-    thumbnail: '/assets/nav-link-previews/about.png'
+    title: "About",
+    href: "/#about",
+    thumbnail: "/assets/nav-link-previews/about.svg",
   },
   {
-    title: 'Skills',
-    href: '/#skills',
-    thumbnail: '/assets/nav-link-previews/skills.png'
+    title: "Education",
+    href: "/#education",
+    thumbnail: "/assets/nav-link-previews/about.svg",
   },
   {
-    title: 'Projects',
-    href: '/#projects',
-    thumbnail: '/assets/nav-link-previews/projects.png'
-  },
-  // {
-  //   title: 'Skills',
-  //   href: '/skills',
-  //   thumbnail: '/assets/nav-link-previews/skills.png'
-  // },
-  // {
-  //   title: 'Testimonials',
-  //   href: '/testimonials',
-  //   thumbnail: '/assets/nav-link-previews/testimonials.png'
-  // },
-  {
-    title: 'Blogs',
-    href: '/blogs',
-    thumbnail: '/assets/nav-link-previews/blog.png',
+    title: "Skills",
+    href: "/#skills",
+    thumbnail: "/assets/nav-link-previews/skills.svg",
   },
   {
-    title: 'Contact',
-    href: '/#contact',
-    thumbnail: '/assets/nav-link-previews/contact.png'
-  }
+    title: "Projects",
+    href: "/#projects",
+    thumbnail: "/assets/nav-link-previews/projects.svg",
+  },
+  {
+    title: "Research",
+    href: "/#research",
+    thumbnail: "/assets/nav-link-previews/research.svg",
+  },
+  {
+    title: "Career Goals",
+    href: "/#career-goals",
+    thumbnail: "/assets/nav-link-previews/research.svg",
+  },
+  {
+    title: "Contact",
+    href: "/#contact",
+    thumbnail: "/assets/nav-link-previews/contact.svg",
+  },
 ];
 
 export { links };

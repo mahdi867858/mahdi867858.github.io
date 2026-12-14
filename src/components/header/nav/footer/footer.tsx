@@ -1,6 +1,8 @@
-import styles from './style.module.scss';
-import { translate } from '../../anim';
-import { motion } from 'motion/react';
+import styles from "./style.module.scss";
+import { translate } from "../../anim";
+import { motion } from "motion/react";
+import Link from "next/link";
+import { config } from "@/data/config";
 
 export default function Footer() {
   return (
@@ -13,8 +15,7 @@ export default function Footer() {
           animate="enter"
           exit="exit"
         >
-          {/* space */}
-          <span>Inspired by:</span> Studio Lumio
+          <span>Student:</span> {config.author}
         </motion.li>
       </ul>
       <ul>
@@ -25,7 +26,7 @@ export default function Footer() {
           animate="enter"
           exit="exit"
         >
-          <span>Typography:</span> Inter
+          <span>University:</span> {config.university}
         </motion.li>
       </ul>
       <ul>
@@ -36,7 +37,7 @@ export default function Footer() {
           animate="enter"
           exit="exit"
         >
-          <span>Images:</span> Unsplash
+          <span>Location:</span> {config.location}
         </motion.li>
       </ul>
       <ul>
@@ -47,7 +48,9 @@ export default function Footer() {
           animate="enter"
           exit="exit"
         >
-          Blog
+          <Link href="/resume" className="hover:underline">
+            Resume
+          </Link>
         </motion.li>
         <motion.li
           custom={[0.3, 0]}
@@ -56,7 +59,9 @@ export default function Footer() {
           animate="enter"
           exit="exit"
         >
-          Newsletter
+          <Link href="/blogs" className="hover:underline">
+            Blogs
+          </Link>
         </motion.li>
       </ul>
     </div>

@@ -1,50 +1,71 @@
 const config = {
-  title: "Naresh Khatri | Full-Stack Developer",
+  title: "Mumshad Chowdhury Mahdi | Computer Science & Engineering Student",
   description: {
-    long: "Naresh Khatri, a full stack web developer. Projects include StoreKit, unottr, Coding Ducks, Gumbalup, PeakPosts and Kanbi.",
+    long: "Portfolio of Mumshad Chowdhury Mahdi (Mahdi), a 4th-year Computer Science & Engineering student at Leading University, Sylhet, Bangladesh, interested in Artificial Intelligence, Data Science, Cybersecurity, and Software Development.",
     short:
-      "Discover the portfolio of Naresh, a full-stack developer creating interactive web experiences and innovative projects.",
+      "Passionate Computer Science & Engineering student at Leading University interested in AI, Data Science, Cybersecurity, and Software Development.",
   },
   keywords: [
-    "Naresh",
-    "portfolio",
-    "full-stack developer",
-    "creative technologist",
-    "web development",
-    "3D animations",
-    "interactive websites",
-    "StoreKit",
-    "unottr",
-    "Coding Ducks",
-    "Gumbalup",
-    "PeakPosts",
-    "Kanbi",
-    "web design",
-    "GSAP",
-    "React",
-    "Next.js",
-    "Framer Motion",
+    "Mumshad Chowdhury Mahdi",
+    "Mahdi",
+    "Leading University",
+    "Sylhet",
+    "Bangladesh",
+    "Computer Science & Engineering",
+    "CSE Student",
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Data Science",
+    "Cybersecurity",
+    "BornoCompiler",
+    "Imposter Game",
+    "Supabase",
+    "Java 24",
+    "Portfolio",
   ],
-  author: "Naresh Khatri",
-  // hero line; reused as Person.description + llms.txt summary
-  tagline: "A Full Stack Web Developer",
-  email: "naresh.khatri2345@gmail.com",
-  site: "https://nareshkhatri.dev",
+  author: "Mumshad Chowdhury Mahdi",
+  preferredName: "Mahdi",
+  shortName: "Mahdi",
+  firstName: "Mumshad",
+  middleName: "Chowdhury",
+  lastName: "Mahdi",
+  professionalTitle: "Computer Science & Engineering Student",
+  university: "Leading University",
+  department: "Computer Science & Engineering",
+  location: "Sylhet, Bangladesh",
+  tagline:
+    "Passionate about Artificial Intelligence, Data Science, Cybersecurity, Software Development, and building practical solutions to real-world problems.",
+  introParagraphs: [
+    "I am a passionate Computer Science and Engineering student interested in Artificial Intelligence, Data Science, Cybersecurity, Software Development, and technological innovation.",
+    "I enjoy building software projects, exploring emerging technologies, and developing practical solutions to real-world problems.",
+    "My long-term ambition is to pursue postgraduate studies in Scotland and build a successful career in the technology industry.",
+  ],
+  email: "mumshadchowdhurymahdi@gmail.com",
+  phone: "+8801861376811",
+  contactPreference: "Email and LinkedIn / GitHub",
+  site: "https://mahdi867858.github.io",
 
-  // for github stars button
-  githubUsername: "naresh-khatri",
-  githubRepo: "3d-portfolio",
+  githubUsername: "mahdi867858",
+  githubRepo: "",
+
+  profileImage: "/assets/profile/mahdi-portrait.png",
+  expectedPortraitPath: "public/assets/profile/mahdi-portrait.png",
+
+  // Place your CV PDF at public/Mumshad_Chowdhury_Mahdi_CV.pdf and set cvAvailable to true
+  cvPath: "/Mumshad_Chowdhury_Mahdi_CV.pdf",
+  cvAvailable: false,
+  expectedCvPath: "public/Mumshad_Chowdhury_Mahdi_CV.pdf",
 
   get ogImg() {
-    return this.site + "/assets/seo/og-image.png";
+    return this.site + "/assets/profile/mahdi-portrait.png";
   },
-  portfoliosHere: "https://portfolios.here/naresh-khatri",
+
   social: {
-    twitter: "https://x.com/nothotchaddi",
-    linkedin: "https://www.linkedin.com/in/naresh-khatri/",
-    instagram: "https://www.instagram.com/hotchaddi",
-    facebook: "https://www.facebook.com/HotChaddi/",
-    github: "https://github.com/Naresh-Khatri",
+    github: "https://github.com/mahdi867858",
+    linkedin: "https://www.linkedin.com/in/mumshad-chowdhury-mahdi-72ba55362/",
+    facebook: "https://www.facebook.com/mumsad.chowdhury",
+    instagram: "",
   },
 };
+
 export { config };

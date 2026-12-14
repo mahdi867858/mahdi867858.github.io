@@ -13,9 +13,14 @@ import { usePerfProfile } from "@/hooks/use-perf-profile";
 
 export default function AppOverlays() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
-  // The résumé route disables the elastic cursor (keeps the particle bg).
-  const isResume = pathname?.startsWith("/resume") ?? false;
+  const normalized = !pathname || pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+  const isHome = normalized === "/";
+  const isResume = normalized.startsWith("/resume");
+  const showRadial =
+    normalized === "/" ||
+    normalized === "/about" ||
+    normalized === "/projects" ||
+    normalized === "/contact";
 
   const { particleCount, maxDpr, disableDecorative } = usePerfProfile();
 
@@ -31,7 +36,7 @@ export default function AppOverlays() {
       {isHome && <RemoteCursors />}
       {!disableDecorative && <EasterEggs />}
       {!isResume && !disableDecorative && <ElasticCursor />}
-      {isHome && <RadialMenu />}
+      {showRadial && <RadialMenu />}
       {isHome && <MotionNudge />}
       <PromoToast />
       <Analytics />

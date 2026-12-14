@@ -1,31 +1,24 @@
-// thoda zada ts ho gya idhar
-// order = keycap layout, 6 per row
+// Order defines the 3D keycap layout (5 columns x 3 rows = 15 confirmed skills)
+export const KEYBOARD_COLUMNS = 5;
+
 export enum SkillNames {
+  JAVA = "java",
   JS = "js",
-  TS = "ts",
-  REACT = "react",
-  NEXTJS = "nextjs",
-  VUE = "vue",
-  EXPO = "expo",
-  TAILWIND = "tailwind",
-  NODEJS = "nodejs",
-  EXPRESS = "express",
-  BUN = "bun",
-  POSTGRES = "postgres",
-  MONGODB = "mongodb",
+  HTML = "html",
+  CSS = "css",
+  BASH = "bash",
+  FRONTEND = "frontend",
+  RESPONSIVE = "responsive",
+  BACKEND = "backend",
+  SUPABASE = "supabase",
+  SQL = "sql",
+  DATABASE = "database",
+  OS = "os",
   LINUX = "linux",
-  GIT = "git",
-  VIM = "vim",
-  DOCKER = "docker",
-  NGINX = "nginx",
-  CLAUDE = "claude",
-  CLOUDFLARE = "cloudflare",
-  GCP = "gcp",
-  AWS = "aws",
-  HOME_ASSISTANT = "homeassistant",
-  PROXMOX = "proxmox",
-  STEAM = "steam",
+  ML = "ml",
+  AI = "ai",
 }
+
 export type Skill = {
   id: number;
   name: string;
@@ -37,331 +30,353 @@ export type Skill = {
   keyboardIcon?: string;
   /** Plastic color of the 3D keycap; independent of the HTML brand accent. */
   keyboardColor?: string;
-  /** Browser KeyboardEvent.code, e.g. KeyJ. Defaults to the displayed key order. */
+  /** Browser KeyboardEvent.code, e.g. KeyC. Defaults to the displayed key order. */
   shortcut?: string;
 };
+
 export const SKILLS: Record<SkillNames, Skill> = {
-  [SkillNames.JS]: {
+  [SkillNames.JAVA]: {
     id: 1,
+    name: "java",
+    label: "Java",
+    shortDescription: "Used for BornoCompiler with Java 24.",
+    color: "#f97316",
+    icon: "/assets/keyboard/logos/java.svg",
+    keyboardIcon: "/assets/keyboard/logos/java.svg",
+    keyboardColor: "#ea580c",
+  },
+  [SkillNames.JS]: {
+    id: 2,
     name: "js",
     label: "JavaScript",
-    shortDescription: "yeeting code into the DOM since '95, no cap! 💯🚀",
+    shortDescription: "Client-side scripting and web interactivity.",
     color: "#f0db4f",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+    icon: "/assets/keyboard/logos/js.svg",
     keyboardIcon: "/assets/keyboard/logos/js.svg",
-    keyboardColor: "#ff9408",
+    keyboardColor: "#d97706",
   },
-  [SkillNames.TS]: {
-    id: 2,
-    name: "ts",
-    label: "TypeScript",
-    shortDescription:
-      "JavaScript's overachieving cousin who's always flexing 💯🔒",
-    color: "#007acc",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/ts.svg",
-    keyboardColor: "#008fd5",
-  },
-  [SkillNames.REACT]: {
+  [SkillNames.HTML]: {
     id: 3,
-    name: "react",
-    label: "React",
-    shortDescription: `"use using" 
-using use = useUsing("use")`,
-    color: "#61dafb",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/react.svg",
-    keyboardColor: "#00cce8",
+    name: "html",
+    label: "HTML",
+    shortDescription: "Semantic page structure and accessible markup.",
+    color: "#e34f26",
+    icon: "/assets/keyboard/logos/html.svg",
+    keyboardIcon: "/assets/keyboard/logos/html.svg",
+    keyboardColor: "#dc2626",
   },
-  [SkillNames.NEXTJS]: {
+  [SkillNames.CSS]: {
     id: 4,
-    name: "nextjs",
-    label: "Next.js",
-    shortDescription:
-      "the drama queen of front-end frameworks, and we stan! 👑📜",
-    color: "#fff",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/nextjs.svg",
-    keyboardColor: "#333537",
+    name: "css",
+    label: "CSS",
+    shortDescription: "Layout, styling, and responsive visual polish.",
+    color: "#264de4",
+    icon: "/assets/keyboard/logos/css.svg",
+    keyboardIcon: "/assets/keyboard/logos/css.svg",
+    keyboardColor: "#2563eb",
   },
-  [SkillNames.VUE]: {
+  [SkillNames.BASH]: {
     id: 5,
-    name: "vue",
-    label: "Vue",
-    shortDescription:
-      "the chill pill for your frontend, it hits different! 🟢😌",
-    color: "#41b883",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/vue.svg",
-    keyboardColor: "#00b880",
+    name: "bash",
+    label: "Bash",
+    shortDescription: "Shell scripting and command-line workflows.",
+    color: "#22c55e",
+    icon: "/assets/keyboard/logos/bash.svg",
+    keyboardIcon: "/assets/keyboard/logos/bash.svg",
+    keyboardColor: "#15803d",
   },
-  [SkillNames.EXPO]: {
+  [SkillNames.FRONTEND]: {
     id: 6,
-    name: "expo",
-    label: "Expo",
-    shortDescription: "one codebase, every screen, zero Xcode tears 📱✨",
-    color: "#000020",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/expo/expo-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/expo.svg",
-    keyboardColor: "#1b1f2e",
-  },
-  [SkillNames.TAILWIND]: {
-    id: 7,
-    name: "tailwind",
-    label: "Tailwind",
-    shortDescription: "utility classes hitting different fr fr 🌪️🔥",
+    name: "frontend",
+    label: "Frontend Dev",
+    shortDescription: "Building clean, interactive user interfaces.",
     color: "#38bdf8",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/tailwind.svg",
-    keyboardColor: "#00bfd8",
+    icon: "/assets/keyboard/logos/frontend.svg",
+    keyboardIcon: "/assets/keyboard/logos/frontend.svg",
+    keyboardColor: "#0284c7",
   },
-  [SkillNames.NODEJS]: {
+  [SkillNames.RESPONSIVE]: {
+    id: 7,
+    name: "responsive",
+    label: "Responsive UI",
+    shortDescription: "Layouts tuned for desktop, tablet, and mobile.",
+    color: "#06b6d4",
+    icon: "/assets/keyboard/logos/responsive.svg",
+    keyboardIcon: "/assets/keyboard/logos/responsive.svg",
+    keyboardColor: "#0e7490",
+  },
+  [SkillNames.BACKEND]: {
     id: 8,
-    name: "nodejs",
-    label: "Node.js",
-    shortDescription: "JavaScript said 'sike, I'm backend now', deadass! 🔙🔚",
-    color: "#6cc24a",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/nodejs.svg",
-    keyboardColor: "#00952c",
+    name: "backend",
+    label: "Backend Integr.",
+    shortDescription: "Connecting web and mobile apps with backend services.",
+    color: "#6366f1",
+    icon: "/assets/keyboard/logos/backend.svg",
+    keyboardIcon: "/assets/keyboard/logos/backend.svg",
+    keyboardColor: "#4338ca",
   },
-  [SkillNames.EXPRESS]: {
+  [SkillNames.SUPABASE]: {
     id: 9,
-    name: "express",
-    label: "Express",
-    shortDescription: "middlewares go dummy hard, no cap! 🚂💨",
-    color: "#fff",
-    icon: "https://cdn.simpleicons.org/express/9CA3AF",
-    keyboardIcon: "/assets/keyboard/logos/express.svg",
-    keyboardColor: "#343638",
+    name: "supabase",
+    label: "Supabase",
+    shortDescription: "Database, auth, and multiplayer room backends.",
+    color: "#3ecf8e",
+    icon: "/assets/keyboard/logos/supabase.svg",
+    keyboardIcon: "/assets/keyboard/logos/supabase.svg",
+    keyboardColor: "#059669",
   },
-  [SkillNames.BUN]: {
+  [SkillNames.SQL]: {
     id: 10,
-    name: "bun",
-    label: "Bun",
-    shortDescription: "node but it chugged three energy drinks 🥟⚡",
-    color: "#fbf0df",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bun/bun-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/bun.svg",
-    keyboardColor: "#ec6fa5",
+    name: "sql",
+    label: "SQL",
+    shortDescription: "Structured queries and relational data handling.",
+    color: "#0ea5e9",
+    icon: "/assets/keyboard/logos/sql.svg",
+    keyboardIcon: "/assets/keyboard/logos/sql.svg",
+    keyboardColor: "#0369a1",
   },
-  [SkillNames.POSTGRES]: {
+  [SkillNames.DATABASE]: {
     id: 11,
-    name: "postgres",
-    label: "PostgreSQL",
-    shortDescription: "SQL but make it fashion, purr 💅🐘",
-    color: "#336791",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/postgres.svg",
-    keyboardColor: "#146888",
+    name: "database",
+    label: "DB Integration",
+    shortDescription: "Integrating persistent storage into applications.",
+    color: "#14b8a6",
+    icon: "/assets/keyboard/logos/database.svg",
+    keyboardIcon: "/assets/keyboard/logos/database.svg",
+    keyboardColor: "#0f766e",
   },
-  [SkillNames.MONGODB]: {
+  [SkillNames.OS]: {
     id: 12,
-    name: "mongodb",
-    label: "MongoDB",
-    shortDescription: "flexin' with that NoSQL drip, respectfully! 💪🍃",
-    color: "#336791",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/mongodb.svg",
-    keyboardColor: "#00c51b",
+    name: "os",
+    label: "Operating Sys",
+    shortDescription: "Core operating system concepts and processes.",
+    color: "#64748b",
+    icon: "/assets/keyboard/logos/os.svg",
+    keyboardIcon: "/assets/keyboard/logos/os.svg",
+    keyboardColor: "#334155",
   },
   [SkillNames.LINUX]: {
     id: 13,
     name: "linux",
     label: "Linux",
-    shortDescription: "where 'chmod 777' is the ultimate flex 🔓🙌",
-    color: "#fff",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
+    shortDescription: "Unix-like environment and terminal workflows.",
+    color: "#94a3b8",
+    icon: "/assets/keyboard/logos/linux.svg",
     keyboardIcon: "/assets/keyboard/logos/linux.svg",
-    keyboardColor: "#333537",
+    keyboardColor: "#27272a",
   },
-  [SkillNames.GIT]: {
+  [SkillNames.ML]: {
     id: 14,
-    name: "git",
-    label: "Git",
-    shortDescription: "the code's personal bodyguard, no cap! 🕵️‍♂️🔄",
-    color: "#f1502f",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/git.svg",
-    keyboardColor: "#ff4622",
+    name: "ml",
+    label: "Machine Learn",
+    shortDescription: "Foundations of machine learning models and workflows.",
+    color: "#a855f7",
+    icon: "/assets/keyboard/logos/ml.svg",
+    keyboardIcon: "/assets/keyboard/logos/ml.svg",
+    keyboardColor: "#7e22ce",
   },
-  [SkillNames.VIM]: {
+  [SkillNames.AI]: {
     id: 15,
-    name: "vim",
-    label: "Vim",
-    shortDescription: "exit? In this economy? Ight, imma head out! 🚪🏃",
-    color: "#e34c26",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vim/vim-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/vim.svg",
-    keyboardColor: "#009f18",
-  },
-  [SkillNames.DOCKER]: {
-    id: 16,
-    name: "docker",
-    label: "Docker",
-    shortDescription: "The best containerization! 🐳🔥",
-    color: "#2496ed",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/docker.svg",
-    keyboardColor: "#009fe8",
-  },
-  [SkillNames.NGINX]: {
-    id: 17,
-    name: "nginx",
-    label: "NginX",
-    shortDescription: "reverse proxy go zoom zoom, sheesh! 🚗💨",
-    color: "#008000",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/nginx.svg",
-    keyboardColor: "#00a20b",
-  },
-  [SkillNames.CLAUDE]: {
-    id: 18,
-    name: "claude",
-    label: "Claude",
-    shortDescription: "my pair programmer that never asks for a coffee break 🤖☕",
-    color: "#d97757",
-    icon: "https://cdn.simpleicons.org/claude/D97757",
-    keyboardIcon: "/assets/keyboard/logos/claude.svg",
-    keyboardColor: "#d97757",
-  },
-  [SkillNames.CLOUDFLARE]: {
-    id: 19,
-    name: "cloudflare",
-    label: "Cloudflare",
-    shortDescription: "edge go brrr, my homelab hides behind this orange cloud ☁️🛡️",
-    color: "#f38020",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/cloudflare.svg",
-    keyboardColor: "#f38020",
-  },
-  [SkillNames.GCP]: {
-    id: 20,
-    name: "gcp",
-    label: "Google Cloud",
-    shortDescription:
-      "cloud computing but make it Google vibes, living rent free! ☁️🔥",
-    color: "#4285f4",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/gcp.svg",
-    keyboardColor: "#008fd5",
-  },
-  [SkillNames.AWS]: {
-    id: 21,
-    name: "aws",
-    label: "AWS",
-    shortDescription:
-      "always extra, making everything more complicated, period! 🌐👨‍💻",
-    color: "#ff9900",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/aws/aws-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/aws.svg",
-    keyboardColor: "#ff9208",
-  },
-  [SkillNames.HOME_ASSISTANT]: {
-    id: 22,
-    name: "homeassistant",
-    label: "Home Assistant",
-    shortDescription: "my house runs on YAML and vibes, lights obey me fr 🏠💡",
-    color: "#18bcf2",
-    icon: "https://cdn.simpleicons.org/homeassistant/18BCF2",
-    keyboardIcon: "/assets/keyboard/logos/homeassistant.svg",
-    keyboardColor: "#03a9f4",
-  },
-  [SkillNames.PROXMOX]: {
-    id: 23,
-    name: "proxmox",
-    label: "Proxmox",
-    shortDescription: "a whole datacenter in my closet, power bill said ouch 🖥️🔥",
-    color: "#e57000",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/proxmox/proxmox-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/proxmox.svg",
-    keyboardColor: "#e57000",
-  },
-  [SkillNames.STEAM]: {
-    id: 24,
-    name: "steam",
-    label: "Steam",
-    shortDescription: "\"just one more match\" at 3am, every night 🎮🌙",
-    color: "#66c0f4",
-    icon: "https://cdn.simpleicons.org/steam/66C0F4",
-    keyboardIcon: "/assets/keyboard/logos/steam.svg",
-    keyboardColor: "#1b2838",
+    name: "ai",
+    label: "AI",
+    shortDescription: "Artificial Intelligence theory and applications.",
+    color: "#ec4899",
+    icon: "/assets/keyboard/logos/ai.svg",
+    keyboardIcon: "/assets/keyboard/logos/ai.svg",
+    keyboardColor: "#be185d",
   },
 };
 
-export type Experience = {
-  id: number;
-  // multiple periods = returning stint, avoids a duplicate card
-  periods: { start: string; end: string }[];
+export type SkillCategory = {
+  id: string;
   title: string;
-  company: string;
-  description: string[];
-  skills: SkillNames[];
+  description: string;
+  items: { name: string; icon: string }[];
 };
 
-export const EXPERIENCE: Experience[] = [
+export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    id: 1,
-    periods: [
-      { start: "Oct 2026", end: "Present" },
-      { start: "Apr 2022", end: "Dec 2024" },
-    ],
-    title: "Freelance Full Stack Developer",
-    company: "Self-employed · Remote",
-    description: [
-      "Leading the build of an audit, tax and secretarial platform for a Malaysian CA firm.",
-      "Shipped 12+ client projects solo, from the first scoping call to deploy and handover.",
-      "Replaced spreadsheet workflows with dashboards, cutting weekly reporting from 6h to 30m.",
-      "Built admin panels and CMSs so non-technical clients could stop emailing me for edits.",
-      "Ran client infra on Docker, Nginx and Cloudflare at 99.9% uptime with nightly backups.",
-    ],
-    skills: [
-      SkillNames.NEXTJS,
-      SkillNames.REACT,
-      SkillNames.NODEJS,
-      SkillNames.POSTGRES,
-      SkillNames.TAILWIND,
-      SkillNames.DOCKER,
-      SkillNames.CLOUDFLARE,
+    id: "programming",
+    title: "Programming",
+    description: "Core languages and scripting used across coursework and projects.",
+    items: [
+      { name: "Java", icon: "/assets/keyboard/logos/java.svg" },
+      { name: "JavaScript", icon: "/assets/keyboard/logos/js.svg" },
+      { name: "HTML", icon: "/assets/keyboard/logos/html.svg" },
+      { name: "CSS", icon: "/assets/keyboard/logos/css.svg" },
+      { name: "Bash", icon: "/assets/keyboard/logos/bash.svg" },
     ],
   },
   {
-    id: 2,
-    periods: [{ start: "Dec 2024", end: "Oct 2026" }],
-    title: "Full Stack Developer",
-    company: "OmniNexus Sdn Bhd · Kuala Lumpur",
-    description: [
-      "Built an in-browser image editor from scratch and cancelled a $6k/year SaaS plan.",
-      "Scaled the AI job pipeline to 3k+ tasks a day, with retries keeping failures under 1%.",
-      "Cut image load times by 45% with resized variants, AVIF and smarter CDN caching.",
-      "Rewrote slow database queries, taking key dashboards from 4s to under 600ms.",
-      "Shipped 30+ features end-to-end and set up CI with preview deploys for every PR.",
+    id: "web-development",
+    title: "Web Development",
+    description: "Responsive interfaces and connected web application workflows.",
+    items: [
+      { name: "Frontend Development", icon: "/assets/keyboard/logos/frontend.svg" },
+      { name: "Responsive Web Design", icon: "/assets/keyboard/logos/responsive.svg" },
+      { name: "Backend Integration", icon: "/assets/keyboard/logos/backend.svg" },
     ],
-    skills: [
-      SkillNames.NEXTJS,
-      SkillNames.TS,
-      SkillNames.REACT,
-      SkillNames.NODEJS,
-      SkillNames.MONGODB,
-      SkillNames.DOCKER,
-      SkillNames.GCP,
+  },
+  {
+    id: "database-backend",
+    title: "Database & Backend",
+    description: "Relational modeling, persistence, and backend platform integration.",
+    items: [
+      { name: "Supabase", icon: "/assets/keyboard/logos/supabase.svg" },
+      { name: "SQL", icon: "/assets/keyboard/logos/sql.svg" },
+      { name: "Database Integration", icon: "/assets/keyboard/logos/database.svg" },
     ],
+  },
+  {
+    id: "computer-science",
+    title: "Computer Science",
+    description: "Systems fundamentals and intelligent computing areas.",
+    items: [
+      { name: "Operating Systems", icon: "/assets/keyboard/logos/os.svg" },
+      { name: "Linux", icon: "/assets/keyboard/logos/linux.svg" },
+      { name: "Machine Learning", icon: "/assets/keyboard/logos/ml.svg" },
+      { name: "Artificial Intelligence", icon: "/assets/keyboard/logos/ai.svg" },
+    ],
+  },
+];
+
+export const EDUCATION = {
+  degree: "Bachelor of Science in Computer Science & Engineering",
+  shortDegree: "B.Sc. in Computer Science & Engineering",
+  department: "Department of Computer Science & Engineering",
+  institution: "Leading University, Sylhet, Bangladesh",
+  academicLevel: "Fourth Year (4th Year)",
+  currentCgpa: "3.69",
+  remainingSemesters: "Approx. 2 semesters & 30 credits",
+  highlights: [
+    "Completing undergraduate studies in Computer Science & Engineering at Leading University, Sylhet, Bangladesh.",
+    "Currently in the fourth year with a CGPA of 3.69 and approximately 2 semesters (30 credits) remaining.",
+    "Focused on practical software development alongside Artificial Intelligence, Data Science, and Cybersecurity.",
+  ],
+};
+
+export const ACADEMIC_RESULTS_TABLE = [
+  {
+    record: "Degree Program",
+    detail: "B.Sc. in Computer Science & Engineering",
+    status: "In Progress",
+  },
+  {
+    record: "Institution",
+    detail: "Leading University, Sylhet, Bangladesh",
+    status: "Enrolled",
+  },
+  {
+    record: "Department",
+    detail: "Computer Science & Engineering",
+    status: "Active",
+  },
+  {
+    record: "Academic Level",
+    detail: "4th Year (Fourth Year)",
+    status: "Current Year",
+  },
+  {
+    record: "Current CGPA",
+    detail: "3.69",
+    status: "Current Record",
+  },
+  {
+    record: "Remaining",
+    detail: "Approximately 2 semesters and 30 credits",
+    status: "Ongoing",
+  },
+];
+
+export const RESEARCH_INTERESTS = [
+  {
+    title: "Artificial Intelligence",
+    description:
+      "Exploring intelligent systems, reasoning, and practical AI applications that solve real-world problems.",
+  },
+  {
+    title: "Machine Learning",
+    description:
+      "Studying data-driven modeling, learning algorithms, and dependable evaluation methodologies.",
+  },
+  {
+    title: "Data Science",
+    description:
+      "Extracting structured insights from real datasets through statistical reasoning and analytical workflows.",
+  },
+  {
+    title: "Cybersecurity",
+    description:
+      "Understanding system security fundamentals, defensive thinking, and resilient software practices.",
+  },
+  {
+    title: "AI-Powered Creative Applications",
+    description:
+      "Investigating how modern AI tools can assist creativity, content workflows, and interactive software.",
+  },
+  {
+    title: "Human-AI Collaboration",
+    description:
+      "Examining how people and intelligent systems work together effectively, safely, and transparently.",
+  },
+];
+
+export type ResearchPublication = {
+  id: number;
+  title: string;
+  authors: string;
+  journal: string;
+  status: string;
+  doi: string;
+  paperUrl: string;
+  pdfUrl: string;
+  notes: string;
+};
+
+// Keep empty until publication count and bibliographic details are confirmed.
+// Do not add fabricated titles, citations, or counts.
+export const RESEARCH_PUBLICATIONS: ResearchPublication[] = [];
+
+export const RESEARCH_PUBLICATION_NOTICE =
+  "Publication count and bibliographic details require confirmation. Verified paper titles, venues, co-authors, and DOIs will be listed here once finalized.";
+
+export const CAREER_GOALS = [
+  {
+    title: "Postgraduate Study in Scotland",
+    description:
+      "Pursue a Master's degree in Scotland to deepen academic training and gain international research exposure.",
+  },
+  {
+    title: "Specialization Track",
+    description:
+      "Specialize in Artificial Intelligence, Data Science, or Cybersecurity at the graduate level.",
+  },
+  {
+    title: "Practical Software Engineering",
+    description:
+      "Continuously strengthen practical software engineering, architecture, and problem-solving skills.",
+  },
+  {
+    title: "Research & Innovation",
+    description:
+      "Contribute to academic research and technological innovation with rigorous, verifiable work.",
+  },
+  {
+    title: "Impactful Software Products",
+    description:
+      "Build reliable, user-focused software products that deliver practical value to real-world users.",
   },
 ];
 
 export const themeDisclaimers = {
   light: [
-    "Warning: Light mode emits a gazillion lumens of pure radiance!",
-    "Caution: Light mode ahead! Please don't try this at home.",
-    "Only trained professionals can handle this much brightness. Proceed with sunglasses!",
-    "Brace yourself! Light mode is about to make everything shine brighter than your future.",
-    "Flipping the switch to light mode... Are you sure your eyes are ready for this?",
+    "Switching to light mode — clean, bright, and high-contrast!",
+    "Entering daylight view for effortless reading.",
+    "Light theme enabled. Easy to switch back anytime!",
   ],
   dark: [
-    "Light mode? I thought you went insane... but welcome back to the dark side!",
-    "Switching to dark mode... How was life on the bright side?",
-    "Dark mode activated! Thanks you from the bottom of my heart, and my eyes too.",
-    "Welcome back to the shadows. How was life out there in the light?",
-    "Dark mode on! Finally, someone who understands true sophistication.",
+    "Welcome back to dark mode.",
+    "Dark theme restored — low glare, crisp focus.",
+    "Back to the cosmic dark palette.",
   ],
 };

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import styles from "./style.module.scss";
 import { opacity, background } from "./anim";
 import Nav from "./nav";
+import { links } from "./config";
 import { cn } from "@/lib/utils";
 import FunnyThemeToggle from "../theme/funny-theme-toggle";
 import { Button } from "../ui/button";
@@ -15,91 +16,112 @@ import { GameTrigger } from "../game/game-trigger";
 
 interface HeaderProps {
   loader?: boolean;
-  // server-rendered slot; client header can't fetch it itself without a mount-time shift
   githubStars?: React.ReactNode;
 }
 
+const normalizePath = (p: string | null) =>
+  !p || p === "/" ? "/" : p.replace(/\/+$/, "");
+
 const Header = ({ loader, githubStars }: HeaderProps) => {
   const [isActive, setIsActive] = useState<boolean>(false);
-  const isHome = usePathname() === "/";
+  const pathname = normalizePath(usePathname());
+  const isHome = pathname === "/";
+
   return (
     <motion.header
       className={cn(
         styles.header,
-        "transition-colors delay-100 duration-500 ease-in z-[1000]"
+        "transition-colors delay-100 duration-500 ease-in z-[1000] border-b border-border/40 bg-background/70"
       )}
       style={{
-        background: isActive ? "hsl(var(--background) / .8)" : "transparent",
-        // backgroundImage:
-        //   "linear-gradient(0deg, rgba(0, 0, 0, 0), rgb(0, 0, 0))",
+        background: isActive ? "hsl(var(--background) / .9)" : undefined,
       }}
-      initial={{
-        y: -80,
-      }}
-      animate={{
-        y: 0,
-      }}
+      initial={{ y: -80 }}
+      animate={{ y: 0 }}
       transition={{
-        delay: loader ? 3.5 : 0, // 3.5 for loading, .5 can be added for delay
+        delay: loader ? 3.5 : 0,
         duration: 0.8,
       }}
     >
-      {/* <div
-        className="absolute inset-0 "
-        style={{
-          mask: "linear-gradient(rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0) 12.5%)",
-        }}
-      >
-      </div> */}
-      <div className={cn(styles.bar, "flex items-center justify-between")}>
-        <Link href="/" className="flex items-center justify-center">
-          <Button variant={"link"} className="text-md">
-            {config.author}
+      <div className={cn(styles.bar, "mx-auto max-w-7xl gap-4")}>
+        <Link
+          href="/"
+          className={cn(styles.brandLink, "flex items-center justify-center")}
+        >
+          <Button variant={"link"} className="px-0 text-sm md:text-base font-semibold tracking-tight">
+            {config.shortName}
           </Button>
         </Link>
 
-        <FunnyThemeToggle className="w-6 h-6 mr-4 hidden md:flex" />
-        {isHome && process.env.NEXT_PUBLIC_WS_URL && (
-          <div className="flex items-center">
-            <GameTrigger className="mr-3" />
-            <OnlineUsers />
-          </div>
-        )}
-        {githubStars}
-        <Button
-          variant={"ghost"}
-          onClick={() => setIsActive(!isActive)}
-          aria-label={isActive ? "Close menu" : "Open menu"}
-          aria-expanded={isActive}
-          className={cn(
-            styles.el,
-            "m-0 p-0 h-6 bg-transparent flex items-center justify-center"
-          )}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden lg:flex items-center gap-1"
         >
-          <div className="relative hidden md:flex items-center">
-            <motion.p
-              variants={opacity}
-              animate={!isActive ? "open" : "closed"}
-            >
-              Menu
-            </motion.p>
-            <motion.p variants={opacity} animate={isActive ? "open" : "closed"}>
-              Close
-            </motion.p>
-          </div>
-          <div
-            className={`${styles.burger} ${isActive ? styles.burgerActive : ""
-              }`}
-          ></div>
-        </Button>
+          {links.filter((l) => l.title !== "Education" && l.title !== "Career Goals").map((item) => {
+            const active =
+              item.href === "/" ? pathname === "/" : pathname === normalizePath(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "cursor-can-hover rounded-full px-3 py-1.5 text-sm transition-colors whitespace-nowrap",
+                  active
+                    ? "bg-primary text-primary-foreground font-semibold"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
+                )}
+              >
+                {item.title}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <FunnyThemeToggle className="w-8 h-8 flex" />
+          {isHome && process.env.NEXT_PUBLIC_WS_URL && (
+            <div className="flex items-center">
+              <GameTrigger className="mr-2" />
+              <OnlineUsers />
+            </div>
+          )}
+          {githubStars}
+          <Button
+            variant={"ghost"}
+            onClick={() => setIsActive(!isActive)}
+            aria-label={isActive ? "Close menu" : "Open menu"}
+            aria-expanded={isActive}
+            className={cn(
+              styles.el,
+              "m-0 p-0 h-8 px-2 bg-transparent flex items-center justify-center"
+            )}
+          >
+            <div className="relative hidden sm:flex items-center">
+              <motion.p
+                variants={opacity}
+                animate={!isActive ? "open" : "closed"}
+              >
+                Menu
+              </motion.p>
+              <motion.p variants={opacity} animate={isActive ? "open" : "closed"}>
+                Close
+              </motion.p>
+            </div>
+            <div
+              className={`${styles.burger} ${isActive ? styles.burgerActive : ""}`}
+            />
+          </Button>
+        </div>
       </div>
+
       <motion.div
         variants={background}
         initial="initial"
         animate={isActive ? "open" : "closed"}
         onClick={() => setIsActive(false)}
         className={styles.background}
-      ></motion.div>
+      />
       <AnimatePresence mode="wait">
         {isActive && <Nav setIsActive={setIsActive} />}
       </AnimatePresence>

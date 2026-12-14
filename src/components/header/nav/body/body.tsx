@@ -4,9 +4,7 @@ import styles from "./style.module.scss";
 import { blur, translate } from "../../anim";
 import { Link as LinkType } from "@/types";
 import { cn } from "@/lib/utils";
-import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
-import FunnyThemeToggle from "@/components/theme/funny-theme-toggle";
+import { usePathname } from "next/navigation";
 
 interface SelectedLink {
   isActive: boolean;
@@ -20,22 +18,19 @@ interface BodyProps {
   setIsActive: (isActive: boolean) => void;
 }
 
+const normalizePath = (p: string | null) =>
+  !p || p === "/" ? "/" : p.replace(/\/+$/, "");
+
 export default function Body({
   links,
   selectedLink,
   setSelectedLink,
   setIsActive,
 }: BodyProps) {
-  const params = useParams();
-  const [currentHref, setCurrentHref] = useState("/");
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const { pathname, hash } = window.location;
-    setCurrentHref(pathname + hash);
-  }, [params]);
+  const pathname = normalizePath(usePathname());
 
   const getChars = (word: string) => {
-    let chars: React.JSX.Element[] = [];
+    const chars: React.JSX.Element[] = [];
     word.split("").forEach((char, i) => {
       chars.push(
         <motion.span
@@ -47,7 +42,7 @@ export default function Body({
           exit="exit"
           key={char + i}
         >
-          {char}
+          {char === " " ? "\u00A0" : char}
         </motion.span>
       );
     });
@@ -55,10 +50,11 @@ export default function Body({
   };
 
   return (
-    <div className={cn(styles.body, "flex flex-col items-end md:flex-row")}>
-      <FunnyThemeToggle className="w-6 h-6 mr-6 flex md:hidden" />
+    <div className={cn(styles.body, "flex flex-col items-end md:flex-row md:flex-wrap gap-y-2")}>
       {links.map((link, index) => {
         const { title, href, target } = link;
+        const isCurrent =
+          href === "/" ? pathname === "/" : pathname === normalizePath(href);
 
         return (
           <Link
@@ -70,7 +66,7 @@ export default function Body({
             <motion.p
               className={cn(
                 "font-display rounded-lg",
-                currentHref !== href ? "text-muted-foreground" : "underline"
+                !isCurrent ? "text-muted-foreground" : "underline text-foreground"
               )}
               onClick={() => setIsActive(false)}
               onMouseOver={() => setSelectedLink({ isActive: true, index })}

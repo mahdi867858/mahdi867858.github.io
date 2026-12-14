@@ -17,14 +17,14 @@ const SectionWrapper = ({ id, className, children, ...props }: SectionWrapperPro
     offset: ["start end", "end start"],
   });
 
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.8, 1, 1, 0.8]);
+  const opacity = useTransform(scrollYProgress, [0, 0.12, 0.88, 1], [0.88, 1, 1, 0.92]);
+  const scale = useTransform(scrollYProgress, [0, 0.12, 0.88, 1], [0.97, 1, 1, 0.98]);
 
   return (
     <section
       id={id}
       ref={containerRef}
-      className={cn("relative", className)}
+      className={cn("relative scroll-mt-20", className)}
       {...props}
     >
       <motion.div

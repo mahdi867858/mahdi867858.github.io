@@ -2,7 +2,8 @@
 
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ChibiScene, type ChibiSceneApi, type ScenePointerEvent, type RuntimeEvent } from "@chibi3d/runtime";
-import { SKILLS } from "@/data/constants";
+import { KEYBOARD_COLUMNS, SKILLS } from "@/data/constants";
+import { assetPath } from "@/lib/asset-path";
 import { setSceneStatus } from "@/lib/scene-health";
 import { usePreloader } from "../preloader";
 import { createKeyboardScene, resolveKeyboardAsset, type KeyboardKey, type KeyboardSkill } from "./scene";
@@ -34,8 +35,8 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   const [selected, setSelected] = useState<KeyboardSkill | null>(null);
   const playSound = useKeyboardSounds();
   const scene = useMemo(() => createKeyboardScene(Object.values(SKILLS).map((skill) => ({
-    ...skill, icon: skill.keyboardIcon ?? skill.icon,
-  }))), []);
+    ...skill, icon: assetPath(skill.keyboardIcon ?? skill.icon),
+  })), KEYBOARD_COLUMNS), []);
   const { settings: graphics, markActive } = useAdaptiveGraphics(ready && !isLoading);
   const { shadows, softShadows, ao, bloom, lighting } = graphics;
   const environment = useMemo(() => ({
@@ -151,9 +152,20 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
     const down = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey || isTypingTarget(event.target)) return;
       const key = input.shortcuts.get(event.code);
-      if (key) input.press(`key:${event.code}`, key.nodeId);
+      if (key) {
+        input.press(`key:${event.code}`, key.nodeId);
+      } else if (section === "skills") {
+        playSound(true);
+      }
     };
-    const up = (event: KeyboardEvent) => input.release(`key:${event.code}`);
+    const up = (event: KeyboardEvent) => {
+      const key = input.shortcuts.get(event.code);
+      if (key) {
+        input.release(`key:${event.code}`);
+      } else if (section === "skills" && !isTypingTarget(event.target) && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        playSound(false);
+      }
+    };
     const release = () => input.releaseAll();
     const visibility = () => { if (document.hidden) release(); };
     window.addEventListener("keydown", down);
@@ -167,7 +179,7 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
       document.removeEventListener("visibilitychange", visibility);
       release();
     };
-  }, [input]);
+  }, [input, playSound, section]);
 
   return (
     <>
@@ -188,22 +200,15 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
         onEvent={onEvent}
       />
       {section === "skills" && ready && (
-        <div className="pointer-events-none fixed inset-x-4 bottom-8 z-20 text-center text-foreground">
+        <div className="pointer-events-none fixed inset-x-4 bottom-6 z-20 flex flex-col items-center gap-1.5 text-center text-foreground">
           <p className="sr-only">{available ? `${total.toLocaleString("en-US")} keyboard presses by all visitors` : "Shared keyboard count unavailable"}</p>
-          <div aria-live="polite" className="sr-only">
-            <p className="text-xl font-semibold">{selected?.label ?? "Explore my skills"}</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {selected?.shortDescription ?? "Hover, tap, or press a key"}
-            </p>
+          <div aria-live="polite" className="rounded-full border border-border/70 bg-background/80 px-4 py-1.5 text-xs backdrop-blur-md shadow-sm">
+            <span className="font-semibold">{selected?.label ?? "Interactive 3D Keyboard"}</span>
+            <span className="mx-2 text-muted-foreground">·</span>
+            <span className="text-muted-foreground">
+              {selected?.shortDescription ?? "Click, hover, or press keys (Q–T, A–G, Z–B) for sound"}
+            </span>
           </div>
-          <a
-            href="https://www.npmjs.com/package/@chibi3d/runtime"
-            target="_blank"
-            rel="noreferrer"
-            className="pointer-events-auto text-xs text-muted-foreground underline underline-offset-4"
-          >
-            Rendered with Chibi
-          </a>
         </div>
       )}
     </>

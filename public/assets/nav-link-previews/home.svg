@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" rx="20" fill="#090d16"/>
+  <rect x="24" y="24" width="752" height="452" rx="16" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <text x="64" y="116" fill="#94a3b8" font-family="monospace" font-size="16">HI, I AM MAHDI</text>
+  <text x="64" y="182" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="42" font-weight="800">Mumshad Chowdhury</text>
+  <text x="64" y="230" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="42" font-weight="800">Mahdi</text>
+  <text x="64" y="286" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="20">Computer Science &amp; Engineering Student</text>
+  <text x="64" y="320" fill="#64748b" font-family="system-ui, sans-serif" font-size="17">Leading University · Sylhet, Bangladesh</text>
+  <rect x="64" y="366" width="160" height="42" rx="10" fill="#f8fafc"/>
+  <text x="144" y="393" text-anchor="middle" fill="#090d16" font-family="system-ui, sans-serif" font-size="15" font-weight="700">View Projects</text>
+</svg>

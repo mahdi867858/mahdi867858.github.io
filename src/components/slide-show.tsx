@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { assetPath } from "@/lib/asset-path";
 
 import "@splidejs/react-splide/css";
 
@@ -47,7 +48,7 @@ const Frame = ({
     className="group/frame relative block w-full cursor-zoom-in overflow-hidden rounded-xl border border-border outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
   >
     <Image
-      src={image}
+      src={assetPath(image)}
       alt="Project screenshot"
       width={1600}
       height={1000}
@@ -186,7 +187,7 @@ const SlideShow = ({ images }: { images: string[] }) => {
               >
                 {isOpen && (
                   <Image
-                    src={images[selectedIndex]}
+                    src={assetPath(images[selectedIndex])}
                     alt="Project screenshot"
                     width={1920}
                     height={1200}

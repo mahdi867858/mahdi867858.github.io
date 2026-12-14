@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { config } from "@/data/config";
 import { getBlogPosts } from "@/lib/mdx";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getBlogPosts().map((post) => ({
     url: `${config.site}/blogs/${post.slug}`,
@@ -11,21 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   return [
-    {
-      url: config.site,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${config.site}/blogs`,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
-      url: `${config.site}/resume`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
+    { url: config.site, changeFrequency: "monthly", priority: 1 },
+    { url: `${config.site}/about`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${config.site}/projects`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${config.site}/contact`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${config.site}/resume`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${config.site}/blogs`, changeFrequency: "weekly", priority: 0.6 },
     ...posts,
   ];
 }

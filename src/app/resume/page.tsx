@@ -1,9 +1,9 @@
 import ResumeView from "./resume-view";
+import { config } from "@/data/config";
 
 export const metadata = {
-  title: "Résumé | Naresh Khatri",
-  description:
-    "Résumé of Naresh Khatri — Senior Full-Stack Engineer. View online or download the PDF.",
+  title: `CV / Resume | ${config.author}`,
+  description: `Curriculum Vitae placeholder and download instructions for ${config.author}.`,
 };
 
 export default function ResumePage() {

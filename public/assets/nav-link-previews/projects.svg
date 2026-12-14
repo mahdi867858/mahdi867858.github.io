@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" rx="20" fill="#090d16"/>
+  <rect x="24" y="24" width="752" height="452" rx="16" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <text x="64" y="108" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="34" font-weight="700">Featured Projects</text>
+  <text x="64" y="148" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="18">Compiler, Multiplayer Game, Frontend Card &amp; Supabase Platform</text>
+  <rect x="64" y="190" width="320" height="106" rx="12" fill="#111827" stroke="#f97316" stroke-opacity="0.45"/>
+  <text x="88" y="234" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">BornoCompiler</text>
+  <text x="88" y="264" fill="#94a3b8" font-family="monospace" font-size="13">Java 24 · Bangla Compiler</text>
+  <rect x="416" y="190" width="320" height="106" rx="12" fill="#111827" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="440" y="234" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Imposter Game</text>
+  <text x="440" y="264" fill="#94a3b8" font-family="monospace" font-size="13">Supabase · Netlify Multiplayer</text>
+  <rect x="64" y="316" width="320" height="106" rx="12" fill="#111827" stroke="#60a5fa" stroke-opacity="0.45"/>
+  <text x="88" y="360" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Personal Profile Card</text>
+  <text x="88" y="390" fill="#94a3b8" font-family="monospace" font-size="13">HTML · CSS</text>
+  <rect x="416" y="316" width="320" height="106" rx="12" fill="#111827" stroke="#3ecf8e" stroke-opacity="0.45"/>
+  <text x="440" y="360" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Supabase Imposter</text>
+  <text x="440" y="390" fill="#94a3b8" font-family="monospace" font-size="13">Database · Auth · Web &amp; Mobile</text>
+</svg>

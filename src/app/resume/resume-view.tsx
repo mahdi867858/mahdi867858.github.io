@@ -3,31 +3,23 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Download, ArrowLeft } from "lucide-react";
+import { Download, ArrowLeft, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ResumeDoodle from "./resume-doodle";
-
-// Drop the compiled PDF here: frontend/public/Naresh_Khatri_Resume.pdf
-const RESUME_PATH = "/Naresh_Khatri_Resume.pdf";
+import { config } from "@/data/config";
+import { assetPath } from "@/lib/asset-path";
 
 export default function ResumeView() {
-  return (
-    <div className="flex min-h-screen flex-col font-sans">
-      {/* Hide the global nav on mobile, only while this page is mounted */}
-      <style
-        dangerouslySetInnerHTML={{
-          __html:
-            "@media (max-width: 767px){ header { display: none !important; } }",
-        }}
-      />
+  const cvHref = assetPath(config.cvPath);
 
-      {/* Top bar: back (left) + download (right) */}
-      <div className="mx-auto w-full max-w-4xl shrink-0 px-4 pt-16 md:pt-24">
+  return (
+    <main className="flex min-h-screen flex-col font-sans pt-20 pb-16">
+      <div className="mx-auto w-full max-w-4xl shrink-0 px-4 pt-6">
         <motion.div
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mb-4 flex items-center justify-between gap-4"
+          className="mb-6 flex flex-wrap items-center justify-between gap-4"
         >
           <Link
             href="/"
@@ -36,34 +28,70 @@ export default function ResumeView() {
             <ArrowLeft className="h-4 w-4" />
             Back to portfolio
           </Link>
-          <Button>
-            <a
-              href={RESUME_PATH}
-              download
-              className="flex gap-2 text-sm transition-colors hover:text-foreground"
-            >
-              <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-              Download PDF
+
+          {config.cvAvailable ? (
+            <a href={cvHref} download>
+              <Button className="flex gap-2 text-sm">
+                <Download className="h-4 w-4" />
+                Download CV PDF
+              </Button>
             </a>
-          </Button>
+          ) : (
+            <Button disabled className="flex gap-2 text-sm">
+              <Download className="h-4 w-4" />
+              Download CV (Upload PDF First)
+            </Button>
+          )}
         </motion.div>
       </div>
 
-      {/* PDF viewer — centered on mobile (short A4 card), top-aligned on desktop (tall) */}
-      <div className="mx-auto flex w-full max-w-4xl flex-1 items-center justify-center px-2 pb-6 md:items-start md:px-4 md:pb-24">
-        {/* opacity-only animation: a transformed ancestor would trap the fixed doodle FAB */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="aspect-[210/297] w-full overflow-hidden rounded-2xl bg-white shadow-xl"
-        >
-          <ResumeDoodle
-            src={`${RESUME_PATH}#toolbar=0&navpanes=0&view=FitH`}
-            title="Naresh Khatri — Résumé"
-          />
-        </motion.div>
+      <div className="mx-auto flex w-full max-w-4xl flex-1 items-center justify-center px-4">
+        {config.cvAvailable ? (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="aspect-[210/297] w-full overflow-hidden rounded-2xl bg-white shadow-xl"
+          >
+            <ResumeDoodle
+              src={`${cvHref}#toolbar=0&navpanes=0&view=FitH`}
+              title={`${config.author} — CV`}
+            />
+          </motion.div>
+        ) : (
+          <section className="w-full rounded-2xl border border-dashed border-border bg-card/85 backdrop-blur-md p-8 md:p-12 text-center space-y-5">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-secondary/40">
+              <FileText className="h-7 w-7 text-foreground" />
+            </div>
+            <h1 className="font-display text-2xl md:text-3xl font-bold text-foreground">
+              Curriculum Vitae Placeholder
+            </h1>
+            <p className="mx-auto max-w-xl text-sm md:text-base text-muted-foreground leading-relaxed">
+              No fake CV was generated. When your official resume PDF is ready,
+              save it to the path below and set{" "}
+              <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
+                cvAvailable: true
+              </code>{" "}
+              in{" "}
+              <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
+                src/data/config.ts
+              </code>
+              :
+            </p>
+            <div className="mx-auto max-w-xl rounded-xl border border-border bg-secondary/30 p-4 font-mono text-xs sm:text-sm text-foreground break-all">
+              3d-portfolio-main/{config.expectedCvPath}
+            </div>
+            <div className="flex flex-wrap justify-center gap-3 pt-2">
+              <Link href="/about">
+                <Button variant="outline">View Academic Profile</Button>
+              </Link>
+              <Link href="/contact">
+                <Button variant="secondary">Contact Mahdi</Button>
+              </Link>
+            </div>
+          </section>
+        )}
       </div>
-    </div>
+    </main>
   );
 }
