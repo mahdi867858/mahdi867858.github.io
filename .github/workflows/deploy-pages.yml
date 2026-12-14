@@ -34,11 +34,17 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build static export
-        env:
-          # Automatically sets basePath for project sites (<username>.github.io/<repo>),
-          # and uses empty basePath when repo is <username>.github.io
-          NEXT_PUBLIC_BASE_PATH: ${{ github.event.repository.name == format('{0}.github.io', github.repository_owner) && '' || format('/{0}', github.event.repository.name) }}
-        run: pnpm build
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          REPO_LOWER="$(printf '%s' "$REPO_NAME" | tr '[:upper:]' '[:lower:]')"
+          OWNER_LOWER="$(printf '%s' "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')"
+          if [ "$REPO_LOWER" = "${OWNER_LOWER}.github.io" ]; then
+            export NEXT_PUBLIC_BASE_PATH=""
+          else
+            export NEXT_PUBLIC_BASE_PATH="/$REPO_NAME"
+          fi
+          echo "Using NEXT_PUBLIC_BASE_PATH='$NEXT_PUBLIC_BASE_PATH' for $GITHUB_REPOSITORY"
+          pnpm build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
