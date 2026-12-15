@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" rx="20" fill="#090d16"/>
+  <rect x="24" y="24" width="752" height="452" rx="16" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <text x="64" y="108" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="34" font-weight="700">About &amp; Academic Profile</text>
+  <text x="64" y="152" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="18">Mumshad Chowdhury Mahdi · B.Sc. in CSE · Leading University</text>
+  <rect x="64" y="196" width="210" height="120" rx="14" fill="#111827" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="88" y="242" fill="#94a3b8" font-family="monospace" font-size="13">CURRENT CGPA</text>
+  <text x="88" y="288" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="38" font-weight="800">3.69</text>
+  <rect x="296" y="196" width="210" height="120" rx="14" fill="#111827" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="320" y="242" fill="#94a3b8" font-family="monospace" font-size="13">ACADEMIC LEVEL</text>
+  <text x="320" y="286" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="30" font-weight="700">4th Year</text>
+  <rect x="528" y="196" width="208" height="120" rx="14" fill="#111827" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="552" y="242" fill="#94a3b8" font-family="monospace" font-size="13">REMAINING</text>
+  <text x="552" y="286" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="26" font-weight="700">2 Semesters</text>
+  <text x="64" y="388" fill="#64748b" font-family="monospace" font-size="15">Skills · Interests · Academic Results · Research</text>
+</svg>

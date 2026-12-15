@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="imp-bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1121"/>
+      <stop offset="100%" stop-color="#060913"/>
+    </linearGradient>
+    <radialGradient id="imp-glow" cx="28%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="imp-glow-2" cx="80%" cy="74%" r="48%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#imp-bg)"/>
+  <rect width="1200" height="800" fill="url(#imp-glow)"/>
+  <rect width="1200" height="800" fill="url(#imp-glow-2)"/>
+
+  <!-- Main browser window -->
+  <rect x="64" y="68" width="1072" height="592" rx="22" fill="#0f172a" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="64" y="68" width="1072" height="52" rx="22" fill="#152036"/>
+  <rect x="64" y="100" width="1072" height="20" fill="#152036"/>
+  <circle cx="102" cy="94" r="7" fill="#ef4444" fill-opacity="0.9"/>
+  <circle cx="126" cy="94" r="7" fill="#f59e0b" fill-opacity="0.9"/>
+  <circle cx="150" cy="94" r="7" fill="#10b981" fill-opacity="0.9"/>
+  <text x="600" y="99" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">Imposter Game — Multiplayer Social Deduction · Netlify</text>
+
+  <!-- Left panel: Lobby info -->
+  <text x="116" y="196" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="700" letter-spacing="2">ONLINE MULTIPLAYER</text>
+  <text x="116" y="250" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800">IMPOSTER GAME</text>
+  <text x="116" y="296" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="19">Create rooms, share invite links, and play together</text>
+  <text x="116" y="324" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="19">with Supabase-backed real-time state.</text>
+
+  <!-- Room invite pill -->
+  <rect x="116" y="366" width="440" height="56" rx="14" fill="#090f1d" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="142" y="400" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">ROOM INVITE LINK</text>
+  <rect x="356" y="378" width="184" height="32" rx="8" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-opacity="0.45"/>
+  <text x="448" y="399" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="600">JOIN READY</text>
+
+  <!-- Feature pills -->
+  <rect x="116" y="458" width="160" height="44" rx="10" fill="#16223b" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="196" y="485" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Supabase DB</text>
+  <rect x="292" y="458" width="160" height="44" rx="10" fill="#16223b" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="372" y="485" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Room Creation</text>
+  <rect x="116" y="518" width="160" height="44" rx="10" fill="#16223b" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="196" y="545" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Invite Links</text>
+  <rect x="292" y="518" width="160" height="44" rx="10" fill="#16223b" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="372" y="545" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Netlify Deploy</text>
+
+  <!-- Right panel: Player nodes -->
+  <rect x="630" y="168" width="446" height="420" rx="20" fill="#090f1d" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="664" y="210" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13">LOBBY PLAYERS</text>
+
+  <rect x="664" y="236" width="178" height="148" rx="16" fill="#142038" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <circle cx="753" cy="292" r="26" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="2"/>
+  <text x="753" y="352" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">Host</text>
+
+  <rect x="864" y="236" width="178" height="148" rx="16" fill="#142038" stroke="#a855f7" stroke-opacity="0.4"/>
+  <circle cx="953" cy="292" r="26" fill="#a855f7" fill-opacity="0.2" stroke="#a855f7" stroke-width="2"/>
+  <text x="953" y="352" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">Player</text>
+
+  <rect x="664" y="406" width="178" height="148" rx="16" fill="#142038" stroke="#10b981" stroke-opacity="0.4"/>
+  <circle cx="753" cy="462" r="26" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="2"/>
+  <text x="753" y="522" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">Player</text>
+
+  <rect x="864" y="406" width="178" height="148" rx="16" fill="#142038" stroke="#f43f5e" stroke-opacity="0.55"/>
+  <circle cx="953" cy="462" r="26" fill="#f43f5e" fill-opacity="0.2" stroke="#f43f5e" stroke-width="2"/>
+  <text x="953" y="504" text-anchor="middle" fill="#fda4af" font-family="system-ui, sans-serif" font-size="24" font-weight="800">?</text>
+  <text x="953" y="522" text-anchor="middle" fill="#fecdd3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">Imposter</text>
+</svg>

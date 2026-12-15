@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects &amp; Research | Mumshad Chowdhury Mahdi</title>
+  <meta name="description" content="Featured projects and research interests of Mumshad Chowdhury Mahdi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-jelly" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">Mahdi</a>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="projects.html" class="nav-link active" aria-current="page">Projects</a></li>
+          <li><a href="index.html#career-goals" class="nav-link">Goals</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle color theme">Light Mode</button>
+        <button id="menu-toggle" type="button" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="fade-in-up" aria-labelledby="projects-heading">
+      <p class="eyebrow">Portfolio Showcase</p>
+      <h1 id="projects-heading" class="page-title">Projects &amp; Research</h1>
+      <p class="lead">
+        Featuring BornoCompiler, Imposter Game, Personal Profile Card, Supabase Imposter Platform, and academic research interests.
+      </p>
+    </section>
+
+    <section class="section-block grid-2 fade-in-up" aria-label="Project Showcase">
+      <article class="project-card">
+        <div class="project-thumb">
+          <img src="assets/projects-screenshots/bornocompiler/landing.svg" alt="BornoCompiler Java 24 Bangla programming language compiler" />
+        </div>
+        <div class="project-body">
+          <div>
+            <span class="badge" style="margin-bottom:0.5rem;">Compiler Development</span>
+            <h2>BornoCompiler</h2>
+            <p style="color: var(--fg-muted); font-size: 0.92rem;">
+              A Java-based compiler project for a simple Bangla programming language developed using Java 24, covering lexical analysis, recursive-descent parsing, AST construction, semantic analysis, three-address code (TAC), and target code generation.
+            </p>
+            <ul class="tag-list">
+              <li class="badge">Java 24</li>
+              <li class="badge">Bangla Compiler</li>
+              <li class="badge">AST</li>
+              <li class="badge">Semantic Analysis</li>
+            </ul>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/mahdi867858/BornoCompiler" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub</a>
+            <a href="assets/projects-screenshots/bornocompiler/pipeline.png" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Architecture Diagram</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-thumb">
+          <img src="assets/projects-screenshots/imposter/landing.svg" alt="Imposter Game online multiplayer social deduction game" />
+        </div>
+        <div class="project-body">
+          <div>
+            <span class="badge" style="margin-bottom:0.5rem;">Multiplayer Web Game</span>
+            <h2>Imposter Game</h2>
+            <p style="color: var(--fg-muted); font-size: 0.92rem;">
+              Online multiplayer social deduction game integrating Supabase backend &amp; database, room creation, shareable invitation links, multiplayer player joining, and Netlify deployment with focus on reliable multiplayer functionality.
+            </p>
+            <ul class="tag-list">
+              <li class="badge">Supabase</li>
+              <li class="badge">Multiplayer</li>
+              <li class="badge">Room Invites</li>
+              <li class="badge">Netlify</li>
+            </ul>
+          </div>
+          <div class="project-actions">
+            <span style="font-size:0.82rem; color:var(--fg-muted); font-style:italic;">Repository &amp; Netlify link pending confirmation</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-thumb">
+          <img src="assets/projects-screenshots/profile-card/landing.svg" alt="Personal Profile Card built with HTML and CSS" />
+        </div>
+        <div class="project-body">
+          <div>
+            <span class="badge" style="margin-bottom:0.5rem;">Frontend Web Project</span>
+            <h2>Personal Profile Card</h2>
+            <p style="color: var(--fg-muted); font-size: 0.92rem;">
+              A clean personal profile card project built using HTML and CSS, featuring a profile picture and structured personal information.
+            </p>
+            <ul class="tag-list">
+              <li class="badge">HTML</li>
+              <li class="badge">CSS</li>
+              <li class="badge">Responsive Layout</li>
+            </ul>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/mahdi867858/Classwork-0192320012101083" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-thumb">
+          <img src="assets/projects-screenshots/supabase-imposter-platform/landing.svg" alt="Supabase Imposter Platform architecture" />
+        </div>
+        <div class="project-body">
+          <div>
+            <span class="badge" style="margin-bottom:0.5rem;">Full-Stack Backend Platform</span>
+            <h2>Supabase Imposter Platform</h2>
+            <p style="color: var(--fg-muted); font-size: 0.92rem;">
+              Web application and backend integration project featuring database management, authentication-related development, and connected web and mobile application components.
+            </p>
+            <ul class="tag-list">
+              <li class="badge">Supabase</li>
+              <li class="badge">SQL</li>
+              <li class="badge">Authentication</li>
+              <li class="badge">Web &amp; Mobile</li>
+            </ul>
+          </div>
+          <div class="project-actions">
+            <span style="font-size:0.82rem; color:var(--fg-muted); font-style:italic;">Repository link pending confirmation</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-block fade-in-up" aria-labelledby="research-heading">
+      <p class="eyebrow">Academic Inquiry</p>
+      <h2 id="research-heading" class="section-heading">Research Interests</h2>
+      <div class="grid-3" style="margin-bottom: 1.25rem;">
+        <article class="card"><h3>Artificial Intelligence</h3><p style="color:var(--fg-muted); font-size:0.9rem; margin:0;">Intelligent systems, reasoning, and real-world AI applications.</p></article>
+        <article class="card"><h3>Machine Learning</h3><p style="color:var(--fg-muted); font-size:0.9rem; margin:0;">Data-driven modeling, learning algorithms, and dependable evaluation.</p></article>
+        <article class="card"><h3>Data Science</h3><p style="color:var(--fg-muted); font-size:0.9rem; margin:0;">Statistical reasoning, exploration, and analytical insights.</p></article>
+        <article class="card"><h3>Cybersecurity</h3><p style="color:var(--fg-muted); font-size:0.9rem; margin:0;">System security fundamentals and defensive engineering.</p></article>
+        <article class="card"><h3>AI-Powered Creative Applications</h3><p style="color:var(--fg-muted); font-size:0.9rem; margin:0;">AI tools assisting creativity and interactive applications.</p></article>
+        <article class="card"><h3>Human-AI Collaboration</h3><p style="color:var(--fg-muted); font-size:0.9rem; margin:0;">Effective, safe, and transparent collaboration with AI systems.</p></article>
+      </div>
+
+      <article class="card" style="border-style:dashed;">
+        <span class="badge" style="margin-bottom:0.6rem;">Details Pending Confirmation</span>
+        <h3>Publications</h3>
+        <p style="color: var(--fg-muted); font-size: 0.92rem; margin:0;">
+          Publication count and bibliographic details require confirmation. Verified paper titles, venues, co-authors, and DOIs will be listed here once finalized.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p style="margin:0;">&copy; 2026 Mumshad Chowdhury Mahdi. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="index.html#career-goals">Goals</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/mahdi867858" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/mumshad-chowdhury-mahdi-72ba55362/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.facebook.com/mumsad.chowdhury" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

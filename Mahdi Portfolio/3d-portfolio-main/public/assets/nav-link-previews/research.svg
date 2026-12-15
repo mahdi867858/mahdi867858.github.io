@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" rx="20" fill="#090d16"/>
+  <rect x="24" y="24" width="752" height="452" rx="16" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <text x="64" y="108" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="34" font-weight="700">Research &amp; Career Goals</text>
+  <text x="64" y="148" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="18">AI · ML · Data Science · Cybersecurity · Scotland M.Sc.</text>
+  <rect x="64" y="196" width="672" height="110" rx="14" fill="#111827" stroke="#10b981" stroke-opacity="0.4"/>
+  <text x="92" y="242" fill="#6ee7b7" font-family="monospace" font-size="15">POSTGRADUATE AMBITION</text>
+  <text x="92" y="278" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Master's Degree in Scotland</text>
+  <text x="64" y="378" fill="#64748b" font-family="monospace" font-size="15">Human-AI Collaboration · Creative AI · Software Innovation</text>
+</svg>

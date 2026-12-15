@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Mumshad Chowdhury Mahdi</title>
+  <meta name="description" content="Personal introduction, education, CGPA, technical skills, and career goals of Mumshad Chowdhury Mahdi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-jelly" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">Mahdi</a>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link active" aria-current="page">About</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="index.html#career-goals" class="nav-link">Goals</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle color theme">Light Mode</button>
+        <button id="menu-toggle" type="button" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="fade-in-up" aria-labelledby="about-heading">
+      <p class="eyebrow">Academic &amp; Personal Profile</p>
+      <h1 id="about-heading" class="page-title">About Mumshad Chowdhury Mahdi</h1>
+      <p class="lead">
+        Passionate about Artificial Intelligence, Data Science, Cybersecurity, Software Development, and building practical solutions to real-world problems.
+      </p>
+    </section>
+
+    <section class="section-block grid-2 fade-in-up" aria-labelledby="profile-info-heading">
+      <article class="card">
+        <h2 id="profile-info-heading" class="section-heading">Personal Information</h2>
+        <ul class="skill-list">
+          <li><strong>Full Name:</strong> Mumshad Chowdhury Mahdi</li>
+          <li><strong>Preferred Name:</strong> Mahdi</li>
+          <li><strong>Department:</strong> Computer Science &amp; Engineering</li>
+          <li><strong>University:</strong> Leading University</li>
+          <li><strong>Location:</strong> Sylhet, Bangladesh</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2 class="section-heading">Educational Background</h2>
+        <p style="margin-bottom: 0.5rem;"><strong>Bachelor of Science in Computer Science &amp; Engineering</strong></p>
+        <p style="color: var(--fg-muted); margin-bottom: 1rem;">Leading University, Sylhet, Bangladesh</p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+          <span class="cgpa-pill">CGPA: 3.69</span>
+          <span class="badge">Fourth Year (4th Year)</span>
+          <span class="badge">~2 semesters &amp; 30 credits left</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-block fade-in-up" aria-labelledby="academic-table-heading">
+      <article class="card">
+        <h2 id="academic-table-heading" class="section-heading">Academic Overview</h2>
+        <div class="table-wrap">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th scope="col">Academic Field</th>
+                <th scope="col">Details</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Degree Program</th>
+                <td>B.Sc. in Computer Science &amp; Engineering</td>
+                <td>In Progress</td>
+              </tr>
+              <tr>
+                <th scope="row">Department</th>
+                <td>Computer Science &amp; Engineering</td>
+                <td>Active</td>
+              </tr>
+              <tr>
+                <th scope="row">University</th>
+                <td>Leading University, Sylhet, Bangladesh</td>
+                <td>Enrolled</td>
+              </tr>
+              <tr>
+                <th scope="row">Academic Level</th>
+                <td>Fourth Year (4th Year)</td>
+                <td>Current Year</td>
+              </tr>
+              <tr>
+                <th scope="row">CGPA</th>
+                <td><strong>3.69</strong></td>
+                <td>Current Record</td>
+              </tr>
+              <tr>
+                <th scope="row">Remaining</th>
+                <td>Approximately 2 semesters and 30 credits</td>
+                <td>Ongoing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-block fade-in-up" aria-labelledby="skills-heading">
+      <h2 id="skills-heading" class="section-heading">Technical Skills</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Programming</h3>
+          <ul class="skill-list">
+            <li>Java</li>
+            <li>JavaScript</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Bash</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Web Development</h3>
+          <ul class="skill-list">
+            <li>Frontend Development</li>
+            <li>Responsive Web Design</li>
+            <li>Backend Integration</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Database &amp; Backend</h3>
+          <ul class="skill-list">
+            <li>Supabase</li>
+            <li>SQL</li>
+            <li>Database Integration</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Computer Science</h3>
+          <ul class="skill-list">
+            <li>Operating Systems</li>
+            <li>Linux</li>
+            <li>Machine Learning</li>
+            <li>Artificial Intelligence</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block fade-in-up" aria-labelledby="goals-heading">
+      <h2 id="goals-heading" class="section-heading">Career Goals</h2>
+      <article class="card">
+        <ul class="skill-list">
+          <li>Pursue a Master's degree in Scotland.</li>
+          <li>Specialize in Artificial Intelligence, Data Science, or Cybersecurity.</li>
+          <li>Develop practical software engineering skills.</li>
+          <li>Contribute to academic research and technological innovation.</li>
+          <li>Build impactful software products.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p style="margin:0;">&copy; 2026 Mumshad Chowdhury Mahdi. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="index.html#career-goals">Goals</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/mahdi867858" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/mumshad-chowdhury-mahdi-72ba55362/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.facebook.com/mumsad.chowdhury" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

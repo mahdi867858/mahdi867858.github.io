@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="sp-bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071316"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </linearGradient>
+    <radialGradient id="sp-glow" cx="70%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#3ecf8e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3ecf8e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sp-bg)"/>
+  <rect width="1200" height="800" fill="url(#sp-glow)"/>
+
+  <!-- Window frame -->
+  <rect x="64" y="68" width="1072" height="592" rx="22" fill="#0b151a" stroke="#3ecf8e" stroke-opacity="0.28" stroke-width="2"/>
+  <rect x="64" y="68" width="1072" height="52" rx="22" fill="#101f26"/>
+  <rect x="64" y="100" width="1072" height="20" fill="#101f26"/>
+  <circle cx="102" cy="94" r="7" fill="#ef4444" fill-opacity="0.9"/>
+  <circle cx="126" cy="94" r="7" fill="#f59e0b" fill-opacity="0.9"/>
+  <circle cx="150" cy="94" r="7" fill="#3ecf8e" fill-opacity="0.9"/>
+  <text x="600" y="99" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">Supabase Imposter Platform — Backend &amp; Database Integration</text>
+
+  <!-- Architecture cards -->
+  <rect x="116" y="176" width="290" height="200" rx="18" fill="#0f1e26" stroke="#3ecf8e" stroke-opacity="0.4"/>
+  <circle cx="164" cy="226" r="22" fill="#3ecf8e" fill-opacity="0.18"/>
+  <path d="M167 212L153 229H163L160 240L174 223H164L167 212Z" fill="#3ecf8e"/>
+  <text x="142" y="286" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Database &amp; SQL</text>
+  <text x="142" y="318" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">Structured schema, rooms,</text>
+  <text x="142" y="340" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">and relational game state.</text>
+
+  <rect x="455" y="176" width="290" height="200" rx="18" fill="#0f1e26" stroke="#38bdf8" stroke-opacity="0.4"/>
+  <circle cx="503" cy="226" r="22" fill="#38bdf8" fill-opacity="0.18"/>
+  <rect x="493" y="218" width="20" height="16" rx="3" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M497 218V214a6 6 0 0 1 12 0v4" stroke="#38bdf8" stroke-width="2"/>
+  <text x="481" y="286" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Authentication</text>
+  <text x="481" y="318" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">Session handling &amp; auth-</text>
+  <text x="481" y="340" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">related platform flows.</text>
+
+  <rect x="794" y="176" width="290" height="200" rx="18" fill="#0f1e26" stroke="#a78bfa" stroke-opacity="0.4"/>
+  <circle cx="842" cy="226" r="22" fill="#a78bfa" fill-opacity="0.18"/>
+  <rect x="830" y="216" width="24" height="16" rx="2" stroke="#a78bfa" stroke-width="2"/>
+  <rect x="844" y="222" width="12" height="18" rx="2" fill="#0f1e26" stroke="#a78bfa" stroke-width="2"/>
+  <text x="820" y="286" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Web &amp; Mobile</text>
+  <text x="820" y="318" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">Connected client components</text>
+  <text x="820" y="340" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">sharing one backend layer.</text>
+
+  <!-- Connector arrows -->
+  <path d="M261 376V428H600V458" stroke="#3ecf8e" stroke-opacity="0.5" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <path d="M600 376V458" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2.5"/>
+  <path d="M939 376V428H600" stroke="#a78bfa" stroke-opacity="0.5" stroke-width="2.5" stroke-dasharray="6 6"/>
+
+  <!-- Bottom unified bar -->
+  <rect x="116" y="460" width="968" height="140" rx="18" fill="#091117" stroke="#3ecf8e" stroke-opacity="0.32"/>
+  <text x="600" y="518" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="22" font-weight="700">SUPABASE PLATFORM · BACKEND INTEGRATION</text>
+  <text x="600" y="558" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="17">Database Management · Auth Development · Web &amp; Mobile Components</text>
+</svg>

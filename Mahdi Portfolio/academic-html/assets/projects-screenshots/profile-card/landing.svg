@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="pc-bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#070a14"/>
+    </linearGradient>
+    <radialGradient id="pc-glow" cx="50%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#pc-bg)"/>
+  <rect width="1200" height="800" fill="url(#pc-glow)"/>
+
+  <!-- Background decorative code lines -->
+  <text x="80" y="130" fill="#1e293b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="20">&lt;section class="profile-card"&gt;</text>
+  <text x="80" y="168" fill="#1e293b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="20">  &lt;img src="portrait.jpg" alt="Profile" /&gt;</text>
+  <text x="80" y="610" fill="#1e293b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="20">  display: flex; border-radius: 24px;</text>
+  <text x="80" y="648" fill="#1e293b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="20">&lt;/section&gt;</text>
+
+  <!-- Centered Profile Card mockup -->
+  <rect x="330" y="108" width="540" height="516" rx="28" fill="#111a2e" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="330" y="108" width="540" height="140" rx="28" fill="#172544"/>
+  <rect x="330" y="218" width="540" height="30" fill="#172544"/>
+
+  <!-- Avatar circle -->
+  <circle cx="600" cy="248" r="64" fill="#0f172a" stroke="#60a5fa" stroke-width="4"/>
+  <circle cx="600" cy="232" r="22" fill="#cbd5e1" fill-opacity="0.85"/>
+  <path d="M558 286c8-24 24-34 42-34s34 10 42 34" fill="#cbd5e1" fill-opacity="0.85"/>
+
+  <!-- Name & details placeholders (no private ID) -->
+  <rect x="444" y="346" width="312" height="24" rx="12" fill="#f8fafc" fill-opacity="0.9"/>
+  <rect x="488" y="388" width="224" height="14" rx="7" fill="#60a5fa" fill-opacity="0.65"/>
+
+  <rect x="404" y="434" width="392" height="12" rx="6" fill="#94a3b8" fill-opacity="0.35"/>
+  <rect x="428" y="460" width="344" height="12" rx="6" fill="#94a3b8" fill-opacity="0.28"/>
+
+  <!-- HTML & CSS pills -->
+  <rect x="430" y="514" width="154" height="46" rx="12" fill="#e34f26" fill-opacity="0.18" stroke="#e34f26" stroke-opacity="0.55"/>
+  <text x="507" y="543" text-anchor="middle" fill="#fdba74" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" font-weight="700">HTML5</text>
+
+  <rect x="616" y="514" width="154" height="46" rx="12" fill="#264de4" fill-opacity="0.24" stroke="#60a5fa" stroke-opacity="0.55"/>
+  <text x="693" y="543" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" font-weight="700">CSS3</text>
+
+  <text x="600" y="672" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">Personal Profile Card · Built with HTML &amp; CSS</text>
+</svg>

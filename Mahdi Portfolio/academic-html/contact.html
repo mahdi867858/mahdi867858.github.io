@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Mumshad Chowdhury Mahdi</title>
+  <meta name="description" content="Contact form and direct contact details for Mumshad Chowdhury Mahdi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-jelly" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">Mahdi</a>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="index.html#career-goals" class="nav-link">Goals</a></li>
+          <li><a href="contact.html" class="nav-link active" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle color theme">Light Mode</button>
+        <button id="menu-toggle" type="button" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="fade-in-up" aria-labelledby="contact-heading">
+      <p class="eyebrow">Get In Touch</p>
+      <h1 id="contact-heading" class="page-title">Contact Mumshad Chowdhury Mahdi</h1>
+      <p class="lead">
+        Reach out via email, GitHub, or the validated contact form below.
+      </p>
+    </section>
+
+    <section class="section-block grid-2 fade-in-up" aria-label="Contact Form and Information">
+      <article class="card">
+        <h2 class="section-heading">Send a Message</h2>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name" class="form-label">Full Name</label>
+              <input id="name" name="name" type="text" class="form-control" placeholder="Your Name" autocomplete="name" required />
+              <span id="error-name" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address</label>
+              <input id="email" name="email" type="email" class="form-control" placeholder="you@example.com" autocomplete="email" required />
+              <span id="error-email" class="field-error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="department" class="form-label">Subject / Topic</label>
+            <select id="department" name="department" class="form-control" required>
+              <option value="">-- Select a Topic --</option>
+              <option value="Software / Web Project">Software / Web Project</option>
+              <option value="Research & Academic Collaboration">Research &amp; Academic Collaboration</option>
+              <option value="AI / Data Science / Cybersecurity">AI / Data Science / Cybersecurity</option>
+              <option value="Postgraduate / Study Opportunity">Postgraduate / Study Opportunity</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+            <span id="error-department" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="message" class="form-label">Message</label>
+            <textarea id="message" name="message" class="form-control" placeholder="Write your message (minimum 10 characters)..." required></textarea>
+            <span id="error-message" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="cta-row" style="margin-top:0.25rem;">
+            <button type="submit" class="btn btn-primary">Prepare Email Draft</button>
+            <button type="reset" class="btn btn-outline">Reset</button>
+          </div>
+
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </article>
+
+      <article class="card" style="height: fit-content;">
+        <h2 class="section-heading">Direct Contact Details</h2>
+        <ul class="skill-list" style="margin-bottom: 1.5rem;">
+          <li>
+            <strong>Email:</strong>
+            <a href="mailto:mumshadchowdhurymahdi@gmail.com" style="text-decoration: underline;">
+              mumshadchowdhurymahdi@gmail.com
+            </a>
+          </li>
+          <li>
+            <strong>GitHub:</strong>
+            <a href="https://github.com/mahdi867858" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">
+              https://github.com/mahdi867858
+            </a>
+          </li>
+          <li>
+            <strong>LinkedIn:</strong>
+            <a href="https://www.linkedin.com/in/mumshad-chowdhury-mahdi-72ba55362/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">
+              linkedin.com/in/mumshad-chowdhury-mahdi
+            </a>
+          </li>
+          <li>
+            <strong>Facebook:</strong>
+            <a href="https://www.facebook.com/mumsad.chowdhury" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">
+              facebook.com/mumsad.chowdhury
+            </a>
+          </li>
+          <li>
+            <strong>Phone:</strong>
+            <a href="tel:+8801861376811" style="text-decoration: underline;">+8801861376811</a>
+          </li>
+          <li><strong>Location:</strong> Sylhet, Bangladesh</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p style="margin:0;">&copy; 2026 Mumshad Chowdhury Mahdi. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="index.html#career-goals">Goals</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/mahdi867858" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/mumshad-chowdhury-mahdi-72ba55362/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.facebook.com/mumsad.chowdhury" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
